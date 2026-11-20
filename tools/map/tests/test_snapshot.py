@@ -18,7 +18,7 @@ from map_build.build import BuildOptions, build
 from conftest import REPO, TOOL
 
 # The snapshot was recorded in other checkouts of this repository; these are their roots.
-ALIASES = ("/home/george-contis/src/pi-build", "/tmp/pi-build-harness-s4/work", "/tmp/pi-build-context-s1/work")
+ALIASES = ("/home/george-contis/Documents/production/pi-build", "/home/george-contis/src/pi-build", "/tmp/pi-build-harness-s4/work", "/tmp/pi-build-context-s1/work")
 WINDOW = 36500
 
 

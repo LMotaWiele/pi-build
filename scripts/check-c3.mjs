@@ -37,10 +37,10 @@ export const BLIND_REL = {
 
 const FILE_BINDS = [
   ["/home/george-contis/.pi/agent/auth.json", "/home/george-contis/.pi/agent/auth.json"],
-  ["/home/george-contis/src/pi-build/settings/hosts/machina.json", "/home/george-contis/.pi/agent/settings.json"],
-  ["/home/george-contis/src/pi-build/agent/models.json", "/home/george-contis/.pi/agent/models.json"],
-  ["/home/george-contis/src/pi-build/settings/web-search.json", "/home/george-contis/.pi/agent/web-search.json"],
-  ["/home/george-contis/src/pi-build/agent/AGENTS.md", "/home/george-contis/.pi/agent/AGENTS.md"],
+  ["/home/george-contis/Documents/production/pi-build/settings/hosts/machina.json", "/home/george-contis/.pi/agent/settings.json"],
+  ["/home/george-contis/Documents/production/pi-build/agent/models.json", "/home/george-contis/.pi/agent/models.json"],
+  ["/home/george-contis/Documents/production/pi-build/settings/web-search.json", "/home/george-contis/.pi/agent/web-search.json"],
+  ["/home/george-contis/Documents/production/pi-build/agent/AGENTS.md", "/home/george-contis/.pi/agent/AGENTS.md"],
 ];
 
 function moduleText(task, modulePath) {
