@@ -1,12 +1,69 @@
 {
   "workflow": "none",
-  "maxInlineContentChars": 8000,
-  "image": { "enabled": false },
-  "pdf": { "enabled": false },
+  "summaryModel": "opencode-go/deepseek-v4.1-flash:low",
+  "openaiSearchProviders": [],
+  "summaryGenerationDeadlineMs": 30000,
+  "curatorTimeoutSeconds": 20,
+  "autoOpenBrowser": true,
+  "maxInlineContentChars": 30000,
+
   "tools": {
     "webSearch": { "enabled": true },
     "sourceCheck": { "enabled": true },
     "fetchContent": { "enabled": true },
     "getSearchContent": { "enabled": true }
-  }
+  },
+
+  "commands": {
+    "websearch": { "enabled": true },
+    "curator": { "enabled": true },
+    "search": { "enabled": true },
+    "google-account": { "enabled": true }
+  },
+
+  "webSearch": { "enabled": true },
+
+  "fetch": {
+    "timeout": 30,
+    "defaultMode": "readable",
+    "allowedModes": ["readable", "raw", "answer"],
+    "answerProvider": "opencode-go",
+    "answerModel": "deepseek-v4.1-flash"
+  },
+
+  "fetchRouting": {
+    "allowRemoteHostedProviders": false
+  },
+
+  "image": { "enabled": true },
+
+  "pdf": {
+    "enabled": true,
+    "provider": "auto",
+    "maxSizeMB": 20,
+    "maxPages": 100,
+    "datalabMode": "balanced",
+    "datalabTimeoutMs": 120000
+  },
+
+  "youtube": {
+    "enabled": true,
+    "preferredModel": "gemini-3.6-flash"
+  },
+
+  "video": {
+    "enabled": true,
+    "preferredModel": "gemini-3.6-flash",
+    "maxSizeMB": 50
+  },
+
+  "githubClone": {
+    "enabled": true,
+    "maxRepoSizeMB": 350,
+    "cloneTimeoutSeconds": 30
+  },
+
+  "githubPrIssue": { "enabled": true },
+
+  "allowBrowserCookies": true
 }
