@@ -1,10 +1,12 @@
 {
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.1-sol",
+  "defaultProvider": "opencode",
+  "defaultModel": "claude-sonnet-5-5",
   "enabledModels": [
-    "openai-codex/gpt-6.1-sol",
-    "openai-codex/gpt-6-luna",
-    "openai-codex/gpt-6-astra"
+    "opencode-go/deepseek-v4.1-flash",
+    "opencode-go/gemini-4-argon",
+    "opencode-go/deepseek-v4-pro",
+    "opencode-go/gpt-6-luna",
+    "opencode-go/kimi-k3.1-pro"
   ],
   "modelThinkingLevels": {
     "openai-codex/gpt-6.1-sol": "medium",
@@ -91,6 +93,12 @@
     "plannerThinking": "high",
     "editorThinking": "medium"
   },
-  "lastChangelogVersion": "1.2.0",
-  "theme": "dark"
+  "lastChangelogVersion": "1.6.0",
+  "theme": "dark",
+  "extensionChangelogVersions": {
+    "{\"source\":\"git:github.com/nicobailon/pi-web-access@v0.30.0\",\"scope\":\"user\"}": "0.30.0"
+  },
+  "extensions": [
+    "/home/george-contis/.local/share/opencode-console/cli/pi-extension.js"
+  ]
 }
