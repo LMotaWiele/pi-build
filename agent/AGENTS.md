@@ -22,6 +22,10 @@ This session sets its model with setModel before the first inference of a turn. 
 
 Before any GPU-intensive task, read `/home/george-contis/VGA queue.txt` and follow its current instructions. GPU usage is shared with other agents on this machine. Record a timestamped entry before starting, with an estimated duration when possible, and record another entry when finished. If the GPU is busy, record a queued request and watch the file until the current user records completion before starting. Preserve other agents' entries.
 
+## Web search auth
+
+The Gemini Web paths of web search authenticate with browser cookies, not an API key, so the active Google account is whichever account is signed into Chrome's `Default` profile on this machine — `l.motawiele@gmail.com` as of 2026-11-25. `/google-account` prints the live identity; check it before trusting quota, region, or personalization. No account field exists in `web-search.json`; pin `browserCookies: { "browser": "chrome", "profile": "Default" }` there if auto-discovery could drift to another profile.
+
 ## Approvals
 
 Do not ask for approval. Telemetry is the record. The explanation written after an edit turn is the review.
