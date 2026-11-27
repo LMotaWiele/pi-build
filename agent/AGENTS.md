@@ -24,7 +24,7 @@ Before any GPU-intensive task, read `/home/george-contis/VGA queue.txt` and foll
 
 ## Web search auth
 
-The Gemini Web paths of web search authenticate with browser cookies, not an API key, so the active Google account is whichever account is signed into Chrome's `Default` profile on this machine — `l.motawiele@gmail.com` as of 2026-11-25. `/google-account` prints the live identity; check it before trusting quota, region, or personalization. No account field exists in `web-search.json`; pin `browserCookies: { "browser": "chrome", "profile": "Default" }` there if auto-discovery could drift to another profile.
+Which Google account web search uses, and how to pin it: pi-build `README.md`, "Web search". Read it before trusting search quota, region or personalization.
 
 ## Approvals
 

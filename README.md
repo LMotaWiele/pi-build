@@ -99,6 +99,8 @@ Global instructions from this repo's `agent/AGENTS.md` apply in every project. A
 
 **Web search.** After `pi-web-access` is installed, the agent gets `web_search`, `fetch_content`, `source_check`, and `get_search_content`. Provider choice is left to the package. Image and PDF tools are disabled in `settings/web-search.json`.
 
+**Which Google account search uses** (moved from `agent/AGENTS.md`, 2026-11-27, refinement pass 2 catch-up card S3). The Gemini Web paths of web search authenticate with browser cookies, not an API key, so the active Google account is whichever account is signed into Chrome's `Default` profile on this machine — `l.motawiele@gmail.com` as of 2026-11-25. `/google-account` prints the live identity; check it before trusting quota, region, or personalization. No account field exists in `web-search.json`; pin `browserCookies: { "browser": "chrome", "profile": "Default" }` there if auto-discovery could drift to another profile.
+
 **Subagents.** Pass the depth when you want the value from the host file:
 
 ```bash
