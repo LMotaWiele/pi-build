@@ -32,8 +32,8 @@ Close a row by deleting it. Do not leave completed rows with a status marker —
 
 Standing constraints. These bind every session in this repo until removed here.
 
-- The quota gate is installed. Do not add another extension. Sections 5 and 6 stay unrun. One patch to pi-smart-router already names the pi 0.87 registry seam. A second patch to that package stops the run. The routing suite stays closed.
-- A prompt that adds a file under extensions/, or that names two or more harness stages, is pinned to openai-codex/gpt-5.6-sol. The section 6 benchmark stays on pi-smart-router. The router package is left as it is.
+- The quota gate is installed. Do not add another extension; the ringmaster observer (2026-12-07, Lucas's pi-planner-observer decision) is the one exception. Sections 5 and 6 stay unrun. The routing suite stays closed.
+- A prompt that adds a file under extensions/, or that names two or more harness stages, is pinned to openai-codex/gpt-5.6-sol. pi-smart-router was removed on 2026-12-07 (Lucas: pigeon is the dispatcher), and no router package is installed.
 
 ## Glossary (optional)
 
