@@ -51,8 +51,4 @@ A point is a hook row whose byte count changes on `before_agent_start`, `context
 
 ## Patches
 
-| File | Package | Seam |
-|---|---|---|
-| `patches/pi-smart-router.patch` | pi-smart-router | pi 0.87 registry bootstrap |
-
-`install.sh` applies each file after `pi install`. One file per package. A second patch to the same package stops the run.
+There are no patch files. `install.sh` applies each file in `patches/` after `pi install`. One file per package. A second patch to the same package stops the run.

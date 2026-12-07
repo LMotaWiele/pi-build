@@ -1,6 +1,6 @@
 # pi-build
 
-Config and extensions for the [pi](https://github.com/earendil-works/pi) coding agent (`@earendil-works/pi-coding-agent` 0.99.1). Pi supplies the session, the tools, and the model providers. This repository supplies the setup that runs on top of that: project memory kept in the cached prompt, a pinned session model, and a local record of what the tools did.
+Config and extensions for the [pi](https://github.com/earendil-works/pi) coding agent (`@earendil-works/pi-coding-agent` 1.6.0). Pi supplies the session, the tools, and the model providers. This repository supplies the setup that runs on top of that: project memory kept in the cached prompt, a pinned session model, and a local record of what the tools did.
 
 The clone can live anywhere. `install.sh` symlinks it into `~/.pi/agent/`.
 
@@ -11,7 +11,7 @@ Stock pi reads whatever the model asks to read, stays on the model you picked, a
 - **Memory stays in the prefix.** On session start, the project's `.agent/notes/INDEX.md` is injected into a prompt section named `pi_build_memory`. The agent opens one note per task with `note_open`, patches one front-matter field with `note_update`, and appends the queue with `queue_append`. With `memoryGate.blockRawNotesReads` true, a raw `read` of `.agent/notes/` is blocked. Explanations are a different thing: the harness writes a walkthrough under `.agent/explain/` only when an edit introduces unfamiliar surface for the configured reader. It has two sections; it is not a note. Session recaps live in `.agent/recaps/`.
 - **Repeated reads get cheaper.** Inside one user prompt, a repeated read is replaced with an unchanged pointer only when the text matches the last text delivered for that path and range. Relative paths, absolute paths, and symlinks to one file share that entry. When the text differs, a full-file read returns a unified diff headed by a one-line change notice, or the full result when that diff is at least as long. A changed partial read returns the full fresh result. Compaction and a new prompt both drop the entries. `readGuard.enabled: false` leaves every read unchanged.
 - **Compaction does not drop the task.** `recap` writes a short summary the next turn can see. `explain` asks a one-shot process, on the explain tier from your host file and with thinking off, whether an edit turn introduced unfamiliar surface. Only then does it write a two-section walkthrough for you; it is not a note. If that model id is not an exact catalog match, the walkthrough is skipped and the turn still finishes.
-- **Fresh sessions start on GPT-6 Sol.** `routing.enabled` is false, so this repo does not run a second router. The installed router still registers `smart-router/auto`, which stays out of `enabledModels` and is manual-only. The `routing.tiers` map supplies the pipeline, retry ladder, and explain model.
+- **Fresh sessions start on the host file's default model.** `routing.enabled` is false, so this repo does not run a second router, and no router package is installed. The `routing.tiers` map supplies the pipeline, retry ladder, and explain model.
 - **A turn can stop itself.** Bounds abort the turn, without an approval prompt, when the loop passes 60 steps, the turn passes 10 minutes, three tool calls fail in a row, or six reads in a row make no progress.
 - **Quota and context stay visible.** The footer shows context as used tokens over the window (for example `42k/272k`) instead of a percentage. Once the Codex quota gate retrieves usage, `5h` and `weekly` percentages follow that count and refresh after usage polls and response headers.
 - **Tool use is logged locally** in `~/.pi/agent/telemetry.db` (override with `PI_BUILD_TELEMETRY_DB`). `scripts/report.sql` summarizes cost, cache hit rate, escalation share, deduped reads, note opens, blocked note reads, and bound turns.
@@ -28,7 +28,7 @@ Each of `memoryGate`, `readGuard`, `recap`, `explain`, `postEditTypecheck`, `bou
 - [uv](https://docs.astral.sh/uv/) is optional. The map needs it; everything else runs without it.
 - [mise](https://mise.jdx.dev/) is optional. If it is missing and Node is new enough, install continues.
 
-Pi is installed globally at 0.99.1 by the script (`npm i -g @earendil-works/pi-coding-agent@0.99.1`).
+Pi is installed globally at 1.6.0 by the script (`npm i -g @earendil-works/pi-coding-agent@1.6.0`).
 
 ## Install
 
@@ -42,15 +42,15 @@ The directory name does not matter. Clone it wherever you keep source.
 
 `install.sh` does five things:
 
-1. Installs pi 0.99.1 globally.
+1. Installs pi 1.6.0 globally.
 2. Picks `settings/hosts/<hostname>.json`. If that file is missing, it falls back to `settings/hosts/machina.json` and says so. That file is the author's model list. Copy `settings/hosts/example.json` to `settings/hosts/<hostname>.json` and put your own provider ids there before you rely on the fallback. `PI_HOST=machina ./install.sh` forces the author's host file.
 3. Symlinks that host file to `~/.pi/agent/settings.json`, and symlinks `agent/AGENTS.md`, `agent/models.json`, `settings/web-search.json`, `extensions/`, `skills/`, and `lib/` into `~/.pi/agent/`. Pi loads `~/.pi/agent/extensions` and `~/.pi/agent/skills` on its own, which is why the host file does not contain a machine path. `lib/` is linked too, because the extensions import `../lib` and Pi resolves that path from the symlink. If one of those destinations already exists as a real file or directory, the script stops and tells you to move it aside.
 4. Creates `~/.config/pi/env` (mode 600) from `secrets.example.env` when the file is missing. Pi does not load this file. Export it yourself (see below).
-5. Runs `pi install` for the two pinned git packages, `npm:pi-context-usage`, and `npm:pi-smart-router@0.8.0`, applies `patches/*.patch`, then `./doctor.sh`.
+5. Runs `pi install` for the two pinned git packages and `npm:pi-context-usage`, applies `patches/*.patch`, then `./doctor.sh`.
 
 `secrets.example.env` lists no required names. Chat models on the author's host use `/login`. `./doctor.sh --offline` validates the checkout without a provider call.
 
-Copy `settings/hosts/example.json` to `settings/hosts/<hostname>.json` before installing if this machine is not the author's. Put no secrets in that file. The `packages` array lists the two git refs, `npm:pi-context-usage`, and `npm:pi-smart-router@0.8.0`. Replace `provider/model-id` with any id pi can resolve as `provider/id`. Keep `defaultProvider` as the provider and `defaultModel` as a bare id. Pi uses that default when its composed `provider/id` is in `enabledModels`; otherwise it uses `enabledModels[0]`. The same id in every tier is valid. Codex models map `minimal` thinking to `low`.
+Copy `settings/hosts/example.json` to `settings/hosts/<hostname>.json` before installing if this machine is not the author's. Put no secrets in that file. The `packages` array lists the two git refs and `npm:pi-context-usage`. Replace `provider/model-id` with any id pi can resolve as `provider/id`. Keep `defaultProvider` as the provider and `defaultModel` as a bare id. Pi uses that default when its composed `provider/id` is in `enabledModels`; otherwise it uses `enabledModels[0]`. The same id in every tier is valid. Codex models map `minimal` thinking to `low`.
 
 ## Credentials
 
@@ -77,7 +77,7 @@ pi auth check --provider openai --json --no-refresh
 pi auth check --provider openai-codex --json --no-refresh
 ```
 
-A tier id has to equal a registry `provider/id` exactly. A partial match does not count. `./doctor.sh --offline` does not ask the live registry, so a fresh checkout can still be validated. Pass `--model smart-router/auto` to start a session on the router. Leave that id out of `enabledModels`.
+A tier id has to equal a registry `provider/id` exactly. A partial match does not count. `./doctor.sh --offline` does not ask the live registry, so a fresh checkout can still be validated.
 
 `~/.config/pi/env`, `auth.json`, and `trust.json` are gitignored.
 
@@ -95,7 +95,7 @@ Global instructions from this repo's `agent/AGENTS.md` apply in every project. A
 
 **Plan mode.** `/plan` or Ctrl+Alt+P toggles read-only exploration. Write tools come back when you leave the plan or execute it.
 
-**Models.** Fresh sessions use GPT-6 Sol at medium. A bound that trips after a file was written retries once along the GPT-6 ladder. Each turn appends one cost line to the session log: tier, inference calls, prompt tokens, cache hit, completion tokens, reasoning share, turn cost, and cumulative session cost. Telemetry copies the router's tier when `SMART_ROUTER_DATASET` is `1`, which the harness sets when it attaches.
+**Models.** Fresh sessions use GPT-6 Sol at medium. A bound that trips after a file was written retries once along the GPT-6 ladder. Each turn appends one cost line to the session log: tier, inference calls, prompt tokens, cache hit, completion tokens, reasoning share, turn cost, and cumulative session cost.
 
 **Web search.** After `pi-web-access` is installed, the agent gets `web_search`, `fetch_content`, `source_check`, and `get_search_content`. Provider choice is left to the package. Image and PDF tools are disabled in `settings/web-search.json`.
 

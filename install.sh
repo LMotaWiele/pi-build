@@ -3,7 +3,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")" && pwd)"
 HOST="${PI_HOST:-$(hostname)}"
 PI_PACKAGE="${PI_PACKAGE:-@earendil-works/pi-coding-agent}"
-PI_VERSION="${PI_VERSION:-0.99.1}"
+PI_VERSION="${PI_VERSION:-1.6.0}"
 
 node_ok() {
   node -e 'const [M,m,p]=(process.versions.node.split(".").map(Number)); if (M>22 || (M===22 && (m>19 || (m===19 && p>=0)))) process.exit(0); process.exit(1);'
@@ -94,7 +94,6 @@ fi
 env -u PI_OFFLINE pi install git:github.com/nicobailon/pi-web-access@v0.30.0
 env -u PI_OFFLINE pi install git:github.com/mjakl/pi-subagent@ce26a686f2571188d2e2b4d586e15a82606a7b72
 env -u PI_OFFLINE pi install npm:pi-context-usage
-env -u PI_OFFLINE pi install npm:pi-smart-router@0.8.0
 
 # One patch file per package. A second file for the same package is a stop.
 shopt -s nullglob

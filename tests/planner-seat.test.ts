@@ -105,8 +105,8 @@ test("install.sh wraps pi after npm i -g and before package installs", () => {
   const firstInstall = install.indexOf("env -u PI_OFFLINE pi install ");
   assert.ok(npm !== -1 && wrap !== -1 && firstInstall !== -1);
   assert.ok(npm < wrap && wrap < firstInstall);
-  assert.equal(install.match(/env -u PI_OFFLINE pi install /g)?.length, 4);
-  assert.match(install, /PI_VERSION="\$\{PI_VERSION:-0\.99\.1\}"/);
+  assert.equal(install.match(/env -u PI_OFFLINE pi install /g)?.length, 3);
+  assert.match(install, /PI_VERSION="\$\{PI_VERSION:-1\.6\.0\}"/);
 });
 
 test("both host files turn install telemetry off", () => {
