@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 LMotaWiele
+# SPDX-License-Identifier: Apache-2.0
+# No required check yet: tests/*.test.ts had 6 failures on main on 2026-12-07 (142/149 pass); add the suite once it is green.
+required_checks = []
+
+[land]
+branch = "main"
+
