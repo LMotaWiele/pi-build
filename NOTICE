@@ -13,6 +13,24 @@ extensions/plan-mode/
   MIT License:
   https://github.com/earendil-works/pi/blob/main/LICENSE
 
+extensions/ringmaster-observer.ts
+lib/ringmaster-fire.mjs
+  Planner-seat fire observer, so ringmaster sees pi planner sessions.
+  Extracted from mister-pigeon
+  src/pigeon/adapters/pi_agent/ringmaster-observer.ts
+  and ported from
+  src/pigeon/adapters/ringmaster-fire.mjs
+  at commit 8f9372c46f58ada0155767bbf72714248f7fa379.
+  Copyright 2026 LMotaWiele
+  Apache-2.0. These two files stay under that license. The MIT License in
+  this repository does not relicense them.
+  Planner changes: the import is ../lib/ringmaster-fire.mjs; the seat argument
+  is "planner"; the emitter defaults to
+  ~/.local/share/ringmaster/hooks/ringmaster_fire.py when
+  PIGEON_RINGMASTER_FIRE is unset; XDG_STATE_HOME is overridden only when
+  PIGEON_RINGMASTER_STATE_HOME is set; SessionEnd includes transcript_path
+  only when the shutdown reason is quit and the session file is absolute.
+
 extensions/post-edit-typecheck.ts
   Modified copy of extensions/post-edit-typecheck.ts from
   https://github.com/Rmnlly/pi-config

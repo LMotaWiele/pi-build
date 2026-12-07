@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# Planner-seat policy for the pi binary. pi 0.99.1 (and the installed 1.6.0)
+# has no settings key for --offline or --exclude-tools. ~/.config/pi/env is not
+# loaded. install.sh points the npm shim here after `npm i -g`.
+#
+# A pigeon worker sets PI_CODING_AGENT_DIR to its own agent dir. Leave that
+# process unchanged: its confinement is mister-pigeon's.
+set -euo pipefail
+
+real="${PI_PLANNER_CLI:-}"
+if [ -z "$real" ]; then
+  echo "pi-planner: PI_PLANNER_CLI is unset" >&2
+  exit 127
+fi
+
+planner_dir="${HOME}/.pi/agent"
+planner_dir="${planner_dir%/}"
+agent_dir="${PI_CODING_AGENT_DIR:-$planner_dir}"
+agent_dir="${agent_dir%/}"
+if [ "$agent_dir" != "$planner_dir" ]; then
+  exec "$real" "$@"
+fi
+
+export PI_TELEMETRY=0
+
+# Package, config, mcp, and auth parse a strict argv. An extra flag is an
+# unknown option, and PI_OFFLINE makes install and update skip the network.
+cmd="${1:-}"
+case "$cmd" in
+  install|update|remove|uninstall|list|config|mcp|auth)
+    unset PI_OFFLINE
+    exec "$real" "$@"
+    ;;
+esac
+
+export PI_OFFLINE=1
+
+# args.js keeps the last --exclude-tools / -xt value. Merge into every one
+# so the value that wins still names subagent. Insert before `--`.
+args=()
+merged=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --exclude-tools|-xt)
+      flag="$1"
+      shift
+      if [ $# -eq 0 ]; then
+        args+=("$flag")
+        break
+      fi
+      value="$1"
+      shift
+      case ",${value}," in
+        *,subagent,*) args+=("$flag" "$value") ;;
+        *) args+=("$flag" "${value},subagent") ;;
+      esac
+      merged=1
+      ;;
+    --)
+      if [ "$merged" -eq 0 ]; then
+        args+=(--exclude-tools subagent)
+        merged=1
+      fi
+      args+=("$@")
+      break
+      ;;
+    *)
+      args+=("$1")
+      shift
+      ;;
+  esac
+done
+if [ "$merged" -eq 0 ]; then
+  args+=(--exclude-tools subagent)
+fi
+
+exec "$real" "${args[@]}"

@@ -16,6 +16,7 @@ export const PI_OWNED_SETTING_KEYS = [
   "editorThinking",
   "cacheWarming",
   "defaultProjectTrust",
+  "enableInstallTelemetry",
   "skills",
   "packages",
   "webAccess",

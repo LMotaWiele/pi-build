@@ -20,6 +20,35 @@ fi
 
 npm i -g "${PI_PACKAGE}@${PI_VERSION}"
 
+# npm i -g restores the stock shim. Point `pi` at the planner launcher before
+# the package installs below. bin/pi-planner clears PI_OFFLINE for
+# install/update/remove/list/config/mcp/auth and does not add session flags.
+if ! pi_bin="$(command -v pi)"; then
+  echo "pi is not on PATH after npm i -g" >&2
+  exit 1
+fi
+if [ -L "$pi_bin" ]; then
+  real_cli="$(readlink -f "$pi_bin")"
+else
+  node_prefix="$(cd "$(dirname "$(command -v node)")/.." && pwd)"
+  real_cli="${node_prefix}/lib/node_modules/${PI_PACKAGE}/dist/bundle/cli.js"
+fi
+[ -f "$real_cli" ] || { echo "pi entry not found at ${real_cli}" >&2; exit 1; }
+if [ "$real_cli" = "$pi_bin" ]; then
+  echo "refusing to replace the pi package entry at ${pi_bin}" >&2
+  exit 1
+fi
+# A symlink write would follow into the package. Remove the link first.
+if [ -L "$pi_bin" ]; then
+  rm -f "$pi_bin"
+fi
+cat > "$pi_bin" <<EOF
+#!/usr/bin/env bash
+export PI_PLANNER_CLI=$(printf '%q' "$real_cli")
+exec $(printf '%q' "$REPO/bin/pi-planner") "\$@"
+EOF
+chmod +x "$pi_bin"
+
 SETTINGS="$REPO/settings/hosts/${HOST}.json"
 if [ ! -f "$SETTINGS" ] && [ -f "$REPO/settings/hosts/machina.json" ]; then
   echo "→ no settings/hosts/${HOST}.json; using machina.json"
@@ -60,10 +89,12 @@ if [ ! -f ~/.config/pi/env ]; then
 fi
 
 # pi 0.87.1 rejects a bare `pi install` (Missing install source).
-pi install git:github.com/nicobailon/pi-web-access@v0.30.0
-pi install git:github.com/mjakl/pi-subagent@ce26a686f2571188d2e2b4d586e15a82606a7b72
-pi install npm:pi-context-usage
-pi install npm:pi-smart-router@0.8.0
+# env -u clears an ambient PI_OFFLINE. The launcher also clears it for these
+# commands, so a deliberate install still reaches the network.
+env -u PI_OFFLINE pi install git:github.com/nicobailon/pi-web-access@v0.30.0
+env -u PI_OFFLINE pi install git:github.com/mjakl/pi-subagent@ce26a686f2571188d2e2b4d586e15a82606a7b72
+env -u PI_OFFLINE pi install npm:pi-context-usage
+env -u PI_OFFLINE pi install npm:pi-smart-router@0.8.0
 
 # One patch file per package. A second file for the same package is a stop.
 shopt -s nullglob

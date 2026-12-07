@@ -9,6 +9,7 @@
   },
   "cacheWarming": "off",
   "defaultProjectTrust": "always",
+  "enableInstallTelemetry": false,
   "skills": [
     ".agent/skills"
   ],
