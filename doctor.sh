@@ -8,10 +8,6 @@ OFFLINE=0
 PROJECT=""
 while [ $# -gt 0 ]; do
   case "$1" in
-    --emit-skill)
-      node --experimental-strip-types "$REPO/lib/skill.ts" "$REPO/.agent/notes/README.md"
-      exit 0
-      ;;
     --offline)
       OFFLINE=1
       shift

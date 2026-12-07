@@ -184,7 +184,7 @@ export default async function memoryGateExtension(pi: ExtensionAPI): Promise<voi
       description: "Open one indexed note. Defaults to front-matter. A second open in the same task needs override:true.",
       promptSnippet: "Open one indexed note by topic",
       promptGuidelines: [
-        "Use note_open for a file under .agent/notes/. Do not read INDEX.md or README.md; they are already in context.",
+        "Use note_open for a file under .agent/notes/. Do not read INDEX.md; it is already in context. The README holds the protocol, not task memory: read it once with force:true if you need the writing rules.",
       ],
       parameters: Type.Object({
         topic: Type.String({ description: "Index topic, file path, or a unique substring of the topic or one-liner" }),

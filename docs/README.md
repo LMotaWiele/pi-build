@@ -14,7 +14,7 @@ Documents for this project live in this repository.
 | Trial writeup | The corresponding `docs/specs/SPEC-<id>-run.md` |
 | Notes and the queue | `.agent/notes/INDEX.md` |
 
-Pi loads this repository. `~/.pi/agent/settings.json`, `AGENTS.md`, `extensions`, and `skills` are symlinks into it. The host file pi reads is `settings/hosts/machina.json`.
+Pi loads this repository. `~/.pi/agent/settings.json`, `AGENTS.md`, `extensions`, and `lib` are symlinks into it. The host file pi reads is `settings/hosts/machina.json`.
 
 `implement` is `.pi/agents/implement.md` in this repo. `explore` is `~/.pi/agent/agents/explore.md`, outside this repo.
 

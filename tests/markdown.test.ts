@@ -132,7 +132,8 @@ test("read interception matches notes and ignores skills and design docs", () =>
   assert.equal(classifyNotesPath(".agent/skills/x.md"), null);
   assert.equal(classifyNotesPath("docs/design/x.md"), null);
   assert.match(notesReadRejection("index"), /prefix/);
-  assert.match(notesReadRejection("readme"), /skill/);
+  assert.match(notesReadRejection("readme"), /protocol/);
+  assert.match(notesReadRejection("readme"), /not in the prompt section/);
   assert.match(notesReadRejection("note", "suite mail guard"), /note_open/);
 });
 

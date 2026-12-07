@@ -18,7 +18,6 @@ import {
   parseNote,
   unifiedDiff,
 } from "./markdown.ts";
-import { renderSkill } from "./skill.ts";
 
 export const SCHEMA_VERSION = 1;
 
@@ -154,18 +153,6 @@ export function scaffoldProject(root: string, templatesDir = templatesDirFromSet
     if (diff) logs.push(diff.trimEnd());
   }
 
-  const readmePath = path.join(project, ".agent/notes/README.md");
-  const skillRel = ".agent/skills/notes-protocol/SKILL.md";
-  const skillPath = path.join(project, skillRel);
-  if (!fs.existsSync(skillPath) && fs.existsSync(readmePath)) {
-    const skill = renderSkill(fs.readFileSync(readmePath, "utf8"));
-    fs.mkdirSync(path.dirname(skillPath), { recursive: true });
-    fs.writeFileSync(skillPath, skill);
-    created.push(skillRel);
-    const diff = unifiedDiff(skillRel, "", skill);
-    if (diff) logs.push(diff.trimEnd());
-  }
-
   const indexPath = path.join(project, ".agent/notes/INDEX.md");
   if (fs.existsSync(indexPath)) {
     let raw = fs.readFileSync(indexPath, "utf8");
@@ -230,12 +217,7 @@ export function validateProject(root: string, templatesDir = templatesDirFromSet
   };
   const pass = (message: string) => lines.push(`ok: ${message}`);
 
-  const required = [
-    "AGENTS.md",
-    ".agent/notes/INDEX.md",
-    ".agent/notes/README.md",
-    ".agent/skills/notes-protocol/SKILL.md",
-  ];
+  const required = ["AGENTS.md", ".agent/notes/INDEX.md", ".agent/notes/README.md"];
   for (const rel of required) {
     if (!fs.existsSync(path.join(project, rel))) fail(`missing ${rel}`);
     else pass(rel);
@@ -278,13 +260,6 @@ export function validateProject(root: string, templatesDir = templatesDirFromSet
     if (status !== row.status.trim()) fail(`status drift ${row.file}: index says ${row.status.trim()} and the note says ${status}`);
     else pass(`status ${row.file}`);
   }
-
-  const readme = fs.readFileSync(path.join(project, ".agent/notes/README.md"), "utf8");
-  const skillPath = path.join(project, ".agent/skills/notes-protocol/SKILL.md");
-  const expected = renderSkill(readme);
-  const actual = fs.readFileSync(skillPath, "utf8");
-  if (actual !== expected) fail("notes-protocol skill has drifted from .agent/notes/README.md");
-  else pass("skill matches README");
 
   const agentDir = path.join(project, ".agent");
   const explainDir = path.join(agentDir, "explain");
