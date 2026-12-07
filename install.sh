@@ -74,10 +74,9 @@ link_into_agent "$SETTINGS" ~/.pi/agent/settings.json
 link_into_agent "$REPO/agent/AGENTS.md" ~/.pi/agent/AGENTS.md
 link_into_agent "$REPO/agent/models.json" ~/.pi/agent/models.json
 link_into_agent "$REPO/settings/web-search.json" ~/.pi/agent/web-search.json
-# Pi discovers extensions and skills. Extension imports of ../lib are resolved
+# Pi discovers extensions. Extension imports of ../lib are resolved
 # from the symlink path, so lib has to be linked beside extensions.
 link_into_agent "$REPO/extensions" ~/.pi/agent/extensions
-link_into_agent "$REPO/skills" ~/.pi/agent/skills
 link_into_agent "$REPO/lib" ~/.pi/agent/lib
 link_into_agent "$REPO/docs/specs/SPEC-0001-measure-delegation-against-monolithic.md" ~/.pi/agent/SPEC-delegation-ab.md
 

@@ -358,7 +358,7 @@ export function notesReadRejection(kind: "index" | "readme" | "note", topic?: st
     return "INDEX.md is already in the context prefix (section pi_build_memory). Do not read it. Use the injected Notes table, Active next queue, and Do not list. Pass force:true on the read to log an exception, or set memoryGate.enabled: false to disable the gate.";
   }
   if (kind === "readme") {
-    return "`.agent/notes/README.md` is the notes-protocol skill, already loaded. Do not read the file. Follow the skill. Pass force:true on the read to log an exception, or set memoryGate.enabled: false to disable the gate.";
+    return "`.agent/notes/README.md` holds the notes protocol. It is not in the prompt section; the injected index only links it. Read it once with force:true when you need the writing rules, then work from the injected index and note_open. Set memoryGate.enabled: false to disable the gate.";
   }
   const topicText = topic ? ` Resolve this file as topic "${topic}".` : " Pass the topic from the injected Notes table.";
   return `Notes are opened with note_open, one per task, front-matter by default.${topicText} A second note in the same task needs override:true. Pass force:true on the read to log an exception, or set memoryGate.enabled: false to disable the gate.`;

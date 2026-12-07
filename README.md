@@ -44,7 +44,7 @@ The directory name does not matter. Clone it wherever you keep source.
 
 1. Installs pi 1.6.0 globally.
 2. Picks `settings/hosts/<hostname>.json`. If that file is missing, it falls back to `settings/hosts/machina.json` and says so. That file is the author's model list. Copy `settings/hosts/example.json` to `settings/hosts/<hostname>.json` and put your own provider ids there before you rely on the fallback. `PI_HOST=machina ./install.sh` forces the author's host file.
-3. Symlinks that host file to `~/.pi/agent/settings.json`, and symlinks `agent/AGENTS.md`, `agent/models.json`, `settings/web-search.json`, `extensions/`, `skills/`, and `lib/` into `~/.pi/agent/`. Pi loads `~/.pi/agent/extensions` and `~/.pi/agent/skills` on its own, which is why the host file does not contain a machine path. `lib/` is linked too, because the extensions import `../lib` and Pi resolves that path from the symlink. If one of those destinations already exists as a real file or directory, the script stops and tells you to move it aside.
+3. Symlinks that host file to `~/.pi/agent/settings.json`, and symlinks `agent/AGENTS.md`, `agent/models.json`, `settings/web-search.json`, `extensions/`, and `lib/` into `~/.pi/agent/`. Pi loads `~/.pi/agent/extensions` on its own, which is why the host file does not contain a machine path. `lib/` is linked too, because the extensions import `../lib` and Pi resolves that path from the symlink. If one of those destinations already exists as a real file or directory, the script stops and tells you to move it aside.
 4. Creates `~/.config/pi/env` (mode 600) from `secrets.example.env` when the file is missing. Pi does not load this file. Export it yourself (see below).
 5. Runs `pi install` for the two pinned git packages and `npm:pi-context-usage`, applies `patches/*.patch`, then `./doctor.sh`.
 
@@ -91,7 +91,7 @@ pi
 
 Global instructions from this repo's `agent/AGENTS.md` apply in every project. A project's own `AGENTS.md` stacks under that file.
 
-**Notes.** On session start the harness checks the active project, which is the nearest directory at or above the working directory that contains `AGENTS.md` (or `.agent/` if there is no `AGENTS.md`). Missing memory files are created from `templates/agent-memory/`, and so is `docs/specs/index.md` when it is absent. An existing file is left untouched. `memory_bootstrap` does the same thing when you call it. `memoryGate.autoScaffold: false` turns the automatic copy off. `.agent/` describes the behaviour (read the index, then one note) and does not name a pi tool. Pi hears the tool names from a prompt section injected at session start. The per-project skill is `.agent/skills/notes-protocol/SKILL.md`. A legacy index, with a bullet queue and `## Pre-committed next`, keeps working. `node scripts/migrate-notes.js <project>` writes `INDEX.v1.md` and note siblings for you to review; a session never renames them. You read `.agent/explain/` when you want the walkthrough of an edit. `.grok/` beside `.pi/` is expected and left alone.
+**Notes.** On session start the harness checks the active project, which is the nearest directory at or above the working directory that contains `AGENTS.md` (or `.agent/` if there is no `AGENTS.md`). Missing memory files are created from `templates/agent-memory/`, and so is `docs/specs/index.md` when it is absent. An existing file is left untouched. `memory_bootstrap` does the same thing when you call it. `memoryGate.autoScaffold: false` turns the automatic copy off. `.agent/` describes the behaviour (read the index, then one note) and does not name a pi tool. Pi hears the tool names from a prompt section injected at session start. There is no separate notes skill: the protocol lives in `.agent/notes/README.md`, which the injected index links. A legacy index, with a bullet queue and `## Pre-committed next`, keeps working. `node scripts/migrate-notes.js <project>` writes `INDEX.v1.md` and note siblings for you to review; a session never renames them. You read `.agent/explain/` when you want the walkthrough of an edit. `.grok/` beside `.pi/` is expected and left alone.
 
 **Plan mode.** `/plan` or Ctrl+Alt+P toggles read-only exploration. Write tools come back when you leave the plan or execute it.
 
@@ -151,12 +151,6 @@ uv run --project tools/map python -m map_build --repo . --telemetry ~/.pi/agent/
 
 Full `./doctor.sh` exits 1 when a name in `secrets.example.env` is unset. When every listed name is set, it smokes each distinct tier id from `settings/hosts/machina.json` and calls `note_open` and `queue_append`.
 
-Regenerate the per-project skill after editing the notes README:
-
-```bash
-./doctor.sh --emit-skill > .agent/skills/notes-protocol/SKILL.md
-```
-
 Unit tests, with no install and no network:
 
 ```bash
@@ -178,14 +172,14 @@ AGENTS.md                  this repo's contract
 agent/AGENTS.md            global instructions, symlinked into ~/.pi/agent/
 agent/models.json          the author's context window and prompt-cache TTL
 extensions/                memory, read guard, bounds, recap, explain, plan mode
-lib/                       markdown, scaffold, skill, telemetry
+lib/                       markdown, scaffold, telemetry
 tools/map/                 the map build (Python, uv); SPEC.md is its contract
 .map/                      this repo's map stores and query rules
 settings/hosts/machina.json    the author's models
 settings/hosts/example.json    portable host: one id, or several tier ids
 settings/web-search.json   pi-web-access config
 templates/agent-memory/    files copied into a project that lacks them
-.agent/                    this repo's own notes, skill, and explain directory
+.agent/                    this repo's own notes and explain directory
 scripts/report.sql         one sqlite query over telemetry.db
 scripts/migrate-notes.js   write v1 siblings for a legacy notes tree
 install.sh  doctor.sh  deps.txt  secrets.example.env

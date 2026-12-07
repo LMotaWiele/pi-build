@@ -271,7 +271,6 @@ test("scaffold never overwrites, stays neutral, and round-trips a hand edit", ()
   fs.writeFileSync(stamped, "custom agents\n");
   fs.writeFileSync(path.join(dir, ".agent/notes/INDEX.md"), "custom index\n");
   fs.writeFileSync(path.join(dir, ".agent/notes/README.md"), "custom readme\n");
-  fs.writeFileSync(path.join(dir, ".agent/skills/notes-protocol/SKILL.md"), "custom skill\n");
   fs.writeFileSync(path.join(dir, "docs/specs/index.md"), "custom specs\n");
   const second = scaffoldProject(dir);
   assert.deepEqual(second.created, []);
