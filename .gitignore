@@ -9,7 +9,6 @@ npm/
 tools/map/.venv/
 __pycache__/
 .pytest_cache/
-.pi-smart-router/
 sessions/
 *.env
 !secrets.example.env
