@@ -13,3 +13,8 @@ __pycache__/
 sessions/
 *.env
 !secrets.example.env
+.venv/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pigeon/
