@@ -1,6 +1,6 @@
 {
-  "defaultProvider": "opencode",
-  "defaultModel": "claude-sonnet-5-5",
+  "defaultProvider": "opencode-go",
+  "defaultModel": "kimi-k3.1-pro",
   "enabledModels": [
     "opencode-go/deepseek-v4.1-flash",
     "opencode-go/gemini-4-argon",
