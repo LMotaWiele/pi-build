@@ -49,6 +49,19 @@ exec $(printf '%q' "$REPO/bin/pi-planner") "\$@"
 EOF
 chmod +x "$pi_bin"
 
+# Same seat beside it: pi-plan adds the planner model, then goes through the
+# same launcher so the session flags are identical.
+plan_bin="$(dirname "$pi_bin")/pi-plan"
+if [ -L "$plan_bin" ]; then
+  rm -f "$plan_bin"
+fi
+cat > "$plan_bin" <<EOF
+#!/usr/bin/env bash
+export PI_PLANNER_CLI=$(printf '%q' "$real_cli")
+exec $(printf '%q' "$REPO/bin/pi-plan") "\$@"
+EOF
+chmod +x "$plan_bin"
+
 SETTINGS="$REPO/settings/hosts/${HOST}.json"
 if [ ! -f "$SETTINGS" ] && [ -f "$REPO/settings/hosts/machina.json" ]; then
   echo "→ no settings/hosts/${HOST}.json; using machina.json"

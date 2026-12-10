@@ -89,6 +89,8 @@ Start pi in the project you want to work on:
 pi
 ```
 
+Start the planner seat on Kimi with `pi-plan`. It goes through the same launcher, adding `--model opencode-go/kimi-k3.1-pro` unless you pass your own `--model`. `install.sh` writes both shims beside the installed `pi`.
+
 Global instructions from this repo's `agent/AGENTS.md` apply in every project. A project's own `AGENTS.md` stacks under that file.
 
 **Notes.** On session start the harness checks the active project, which is the nearest directory at or above the working directory that contains `AGENTS.md` (or `.agent/` if there is no `AGENTS.md`). Missing memory files are created from `templates/agent-memory/`, and so is `docs/specs/index.md` when it is absent. An existing file is left untouched. `memory_bootstrap` does the same thing when you call it. `memoryGate.autoScaffold: false` turns the automatic copy off. `.agent/` describes the behaviour (read the index, then one note) and does not name a pi tool. Pi hears the tool names from a prompt section injected at session start. There is no separate notes skill: the protocol lives in `.agent/notes/README.md`, which the injected index links. A legacy index, with a bullet queue and `## Pre-committed next`, keeps working. `node scripts/migrate-notes.js <project>` writes `INDEX.v1.md` and note siblings for you to review; a session never renames them. You read `.agent/explain/` when you want the walkthrough of an edit. `.grok/` beside `.pi/` is expected and left alone.
