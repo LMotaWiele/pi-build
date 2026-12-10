@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 LMotaWiele
+# SPDX-License-Identifier: Apache-2.0
+# Planner seat: `pi` on the planner model. Goes through bin/pi-planner so the
+# session keeps its launcher policy (PI_PLANNER_CLI, offline, subagent
+# exclusion). A caller's --model wins; the default is prepended and parsed
+# before any later flag.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+has_model=0
+for arg in "$@"; do
+  case "$arg" in
+    --) break ;;
+    --model|--model=*) has_model=1; break ;;
+  esac
+done
+
+if [ "$has_model" -eq 1 ]; then
+  exec "$here/pi-planner" "$@"
+fi
+exec "$here/pi-planner" --model opencode-go/kimi-k3.1-pro "$@"
